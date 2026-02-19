@@ -3,13 +3,14 @@ const calculator = {
     return a + b; 
   },
   subtract(a, b) {
-    return;
+    return a - b;
   },
   divide(a, b) {
-    return;
+    return a / b;
   },
   multiply(a, b) {
-    return;
+    // adding 0 after multiplying to convert -0 to 0 
+    return (a * b) + 0; 
   }
 };
 

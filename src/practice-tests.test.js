@@ -1,6 +1,7 @@
 import { capitalize } from './capitalize.js'; 
 import { reverseString } from './reverseString.js';
 import { calculator } from './calculator.js';
+import { caesarCipher } from './caesarCipher.js';
 
 test('capitalizes hello into Hello', () => {
   expect(capitalize('hello')).toBe('Hello');
@@ -37,4 +38,78 @@ test('adds -5 and 3 to get -2', () => {
 test('adds -1 and -5 to get -6', () => {
   expect(calculator.add(-1, -5)).toBe(-6);
 });
+
+test('subtracts 3 from 5 to get 2', () => {
+  expect(calculator.subtract(5, 3)).toBe(2);
+});
+
+test('subtracts 8 from 5 to get -3', () => {
+  expect(calculator.subtract(5, 8)).toBe(-3);
+});
+
+test('subtracts -2 from -6 to get -4', () => {
+  expect(calculator.subtract(-6, -2)).toBe(-4);
+});
+
+test('divides 9 by 3 to get 3', () => {
+  expect(calculator.divide(9, 3)).toBe(3);
+});
+
+test('divides 7 by 2 to get 3.5', () => {
+  expect(calculator.divide(7, 2)).toBe(3.5);
+});
+
+test('divides -6 by -3 to get 2', () => {
+  expect(calculator.divide(-6, -3)).toBe(2);
+});
+
+test('multiplies 3 and 4 to get 12', () => {
+  expect(calculator.multiply(3, 4)).toBe(12);
+});
+
+test('multiplies 7 and -1 to get -7', () => {
+  expect(calculator.multiply(7, -1)).toBe(-7);
+});
+
+test('multiplies -4 and 0 to get 0', () => {
+  expect(calculator.multiply(-4, 0)).toBe(0);
+});
+
+test('encrypts abc into bcd', () => {
+  expect(caesarCipher('abc', 27)).toBe('bcd');
+});
+
+test('encrypts gRiT into jUlW', () => {
+  expect(caesarCipher('gRiT', 3)).toBe('jUlW');
+});
+
+test('encrypts xyz into abc', () => {
+  expect(caesarCipher('xyz', 29)).toBe('abc');
+});
+
+test('encrypts zZz into eEe', () => {
+  expect(caesarCipher('zZz', 5)).toBe('eEe');
+});
+
+test('encrypts ZaNy? zAnY! into JkXi? jKxI!', () => {
+  expect(caesarCipher('ZaNy? zAnY!', 10)).toBe('JkXi? jKxI!');
+});
+
+test('encrypts xyz into abc', () => {
+  expect(caesarCipher('xyz', 3)).toBe('abc');
+});
+
+test('encrypts HeLLo into KhOOr', () => {
+  expect(caesarCipher('HeLLo', 3)).toBe('KhOOr');
+});
+
+test('encrypts Hello, World! into Khoor, Zruog!', () => {
+  expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!');
+});
+
+
+
+
+
+
 
