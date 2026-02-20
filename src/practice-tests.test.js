@@ -2,6 +2,7 @@ import { capitalize } from './capitalize.js';
 import { reverseString } from './reverseString.js';
 import { calculator } from './calculator.js';
 import { caesarCipher } from './caesarCipher.js';
+import { analyzeArray } from './analyzeArray.js';
 
 test('capitalizes hello into Hello', () => {
   expect(capitalize('hello')).toBe('Hello');
@@ -106,6 +107,49 @@ test('encrypts HeLLo into KhOOr', () => {
 test('encrypts Hello, World! into Khoor, Zruog!', () => {
   expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!');
 });
+
+// tests for sortArray function
+
+/*
+test('filters non-numbers from [0, 1, 3, g] to return [0, 1, 3]', () => {
+  expect(analyzeArray([0, 1, 3, 'g'])).toEqual([0, 1, 3]);
+});
+
+test('filters and sorts [-9, g, 1, -3, 5, 0, yes] to return [-9, -3, 0, 1, 5]', () => {
+  expect(analyzeArray([-9, 'g', 1, -3, 5, 0, 'yes'])).toEqual([-9, -3, 0, 1, 5]);
+});
+
+test('filters and sorts array of strings [-9, g, 1, -3, 5, 0, yes] to return []', () => {
+  expect(analyzeArray(['-9', 'g', '1', '-3', '5', '0', 'yes'])).toEqual([]);
+});
+*/
+
+// tests for getArrayAverage function
+
+/*
+test('analyzes average of [-9, g, 1, -3, 5, 0, yes] to return -1.2', () => {
+  expect(analyzeArray([-9, 'g', 1, -3, 5, 0, 'yes'])).toBe(-1.2);
+});
+
+test('analyzes average of [-9, g, 1, -3, 5, 0, yes] to return -1.2', () => {
+  expect(analyzeArray(['-9', 'g', 1, -3, 5, '0', 'yes'])).toBe(1);
+});
+
+test('analyzes average of string array [-9, g, 1, -3, 5, 0, yes] to return undefined', () => {
+  expect(analyzeArray(['-9', 'g', '1', '-3', '5', '0', 'yes'])).toBe(undefined);
+});
+*/
+
+test('analyzes array [1, 8, 3, 4, 2, 6] and returns object {average: 4, min: 1, max: 8, length: 6}', () => {
+  expect(analyzeArray([1, 8, 3, 4, 2, 6])).toEqual({average: 4, min: 1, max: 8, length: 6});
+});
+
+
+
+
+
+
+
 
 
 
